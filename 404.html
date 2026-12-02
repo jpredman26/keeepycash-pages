@@ -221,13 +221,23 @@
     const container = document.getElementById('content');
     const raw = getRawCode();
 
-    // Not a /c/ or /s/ link: plain not-found page.
+    // Not a /c/ or /s/ link: send them to the homepage instead of a dead end.
+    // The query string (utm tags etc.) is kept so attribution still works.
     if (raw === null) {
-      document.title = 'Page not found | KeepyCash';
+      var home = 'https://keepycash.com/' + window.location.search;
       container.innerHTML =
-        '<h1 class="headline">Page not found</h1>' +
-        '<p class="sub">That page does not exist.</p>' +
-        '<div class="buttons"><a class="btn btn-home" href="https://keepycash.com/">Go to keepycash.com</a></div>';
+        '<p class="sub">Taking you to keepycash.com…</p>' +
+        '<div class="buttons"><a class="btn btn-home" href="' + home.replace(/"/g, '&quot;') + '">Go to keepycash.com</a></div>';
+      var gone = false;
+      var go = function () { if (!gone) { gone = true; window.location.replace(home); } };
+      if (window.gtag) {
+        gtag('event', 'page_not_found_redirect', {
+          missing_path: window.location.pathname,
+          transport_type: 'beacon',
+          event_callback: go
+        });
+      }
+      setTimeout(go, 600);
       return;
     }
 
