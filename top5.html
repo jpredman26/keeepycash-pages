@@ -603,7 +603,7 @@
     /* Commission Factory programs we're approved for. Pending partners link straight to
        their own site until approved (unapproved cfjump links 404). Add the advertiser
        ID here once Commission Factory approves it. */
-    var CF_APPROVED = [45861, 94220, 62126];
+    var CF_APPROVED = [45861, 94220, 62126, 87522];
     document.querySelectorAll('a[data-cf]').forEach(function (a) {
       var id = parseInt(a.getAttribute('data-cf'), 10);
       if (CF_APPROVED.indexOf(id) !== -1) a.href = 'https://t.cfjump.com/94340/t/' + id + '?UniqueId=top5';
