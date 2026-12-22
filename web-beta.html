@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeepyCash on the web: Join the Beta</title>
+  <meta name="description" content="KeepyCash is coming to your computer. Register to be one of the first to test it." />
+  <meta name="robots" content="noindex" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KeepyCash" />
+  <meta property="og:title" content="KeepyCash is coming to the big screen" />
+  <meta property="og:description" content="Register to be one of the first to test KeepyCash on your computer." />
+  <meta property="og:image" content="https://keepycash.com/assets/og-card.png" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VT8YBKWKXT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VT8YBKWKXT');
+  </script>
+  <script src="https://js.hcaptcha.com/1/api.js?render=explicit&onload=initCaptcha" async defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --background: #FBFBF8;
+      --surface: #F1F3EE;
+      --text: #15201A;
+      --text-secondary: #5D6A62;
+      --text-tertiary: #8C978F;
+      --primary: #1E5A3E;
+      --primary-variant: #16452F;
+      --danger: #B0442C;
+      --border: #E2E6DE;
+      --primary-bg: #E6F1DF;
+      --danger-bg: #F8E6E0;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      background: rgba(255,255,255,0.9);
+    }
+    .logo { font-family: var(--font-display); font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+    .logo span { color: var(--primary); }
+
+    .hero {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 56px 24px 56px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5.5vw, 52px);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      margin-bottom: 20px;
+    }
+    h1 em { font-style: normal; color: var(--primary); }
+
+    .lead { font-size: 18px; color: var(--text-secondary); margin-bottom: 28px; max-width: 460px; }
+
+    .points { list-style: none; display: grid; gap: 14px; }
+    .points li { display: flex; gap: 12px; font-size: 16px; }
+    .points li::before {
+      content: '✓';
+      flex: none;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 8px 30px rgba(21,32,26,0.06);
+    }
+    .card h2 { font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 4px; }
+    .card .sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 22px; }
+
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    input {
+      width: 100%;
+      font: inherit;
+      font-size: 16px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--background);
+      color: var(--text);
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-bg); }
+    input.invalid { border-color: var(--danger); }
+    .hint { font-size: 12px; color: var(--text-tertiary); margin-top: 5px; }
+
+    button {
+      width: 100%;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--primary);
+      border: 0;
+      border-radius: 100px;
+      padding: 14px 24px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background .2s, transform .15s;
+    }
+    button:hover { background: var(--primary-variant); transform: translateY(-1px); }
+    button:disabled { opacity: .6; cursor: default; transform: none; }
+
+    .captcha { min-height: 78px; margin: 4px 0 8px; display: flex; justify-content: center; }
+
+    .error {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 14px;
+    }
+    .error.show { display: block; }
+
+    .success { display: none; text-align: center; padding: 24px 0; }
+    .success.show { display: block; }
+    .success .tick {
+      width: 56px; height: 56px; margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--primary-bg); color: var(--primary);
+      font-size: 28px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .success h2 { margin-bottom: 8px; }
+    .success p { color: var(--text-secondary); }
+
+    footer { text-align: center; padding: 32px 24px 48px; font-size: 13px; color: var(--text-tertiary); }
+    footer a { color: var(--text-secondary); }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; padding: 32px 20px 40px; }
+      .card { padding: 24px 20px; }
+    }
+
+    textarea {
+      width: 100%; min-height: 84px; resize: vertical; font: inherit; font-size: 16px; padding: 12px 14px;
+      border: 1.5px solid var(--border); border-radius: 12px; background: var(--background); color: var(--text);
+    }
+    textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-bg); }
+    label small { font-weight: 400; color: var(--text-secondary); }
+    .hint { color: var(--text-secondary); }
+    .screen { max-width: 1000px; margin: 0 auto; padding: 0 24px 64px; }
+    .frame { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px rgba(21,32,26,0.14); }
+    .frame .bar { display: flex; gap: 6px; padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .frame .bar i { width: 10px; height: 10px; border-radius: 50%; background: #CBD3C7; }
+    .frame img { display: block; width: 100%; height: auto; }
+    .screen p { text-align: center; font-size: 14px; color: var(--text-secondary); margin-top: 14px; }
+    @media (max-width: 800px) { .screen { padding: 0 20px 48px; } }
+  </style>
+</head>
+<body>
+  <nav><div class="logo">Keepy<span>Cash</span></div></nav>
+
+  <main class="hero">
+    <div>
+      <span class="eyebrow">Web beta</span>
+      <h1>KeepyCash, on the <em>big screen.</em></h1>
+      <p class="lead">You asked, we listened. James has been busy building KeepyCash for your computer, because some things just need a big screen.</p>
+      <ul class="points">
+        <li>Your whole budget on one page</li>
+        <li>All your transactions in one long list</li>
+        <li>Same login, same numbers as your phone</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <form id="form" novalidate>
+        <h2>Register for early access</h2>
+        <p class="sub">It's a beta, so expect a few rough edges. That's where you come in.</p>
+
+        <div class="field">
+          <label for="email">Your KeepyCash email</label>
+          <input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" maxlength="254" required />
+          <div class="hint">Use the one you log in to the app with. You'll need an active trial or subscription to test it.</div>
+        </div>
+        <div class="field">
+          <label for="wish">What would you do first on a big screen? <small>(optional)</small></label>
+          <textarea id="wish" name="wish" maxlength="500"></textarea>
+        </div>
+
+        <div id="captcha" class="captcha"></div>
+
+        <button type="submit" id="submit">Count me in</button>
+        <div class="error" id="error" role="alert"></div>
+      </form>
+
+      <div class="success" id="success" role="status">
+        <div class="tick">✓</div>
+        <h2>You're on the list!</h2>
+        <p>We'll email you as soon as your access is ready.</p>
+      </div>
+    </div>
+  </main>
+
+  <section class="screen">
+    <div class="frame">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <img src="/assets/web/budget.webp" width="1600" height="933" alt="KeepyCash on a computer: accounts down the side, with bills, everyday spending and savings goals listed in one table" />
+    </div>
+    <p>An early look, using sample numbers.</p>
+  </section>
+
+  <footer>
+    © 2026 KeepyCash · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a>
+  </footer>
+
+  <script>
+    var REGISTER_URL = 'https://nwdiwonrskdluigqwjbm.supabase.co/functions/v1/web-beta-signup';
+    // Public hCaptcha site key (not a secret). The matching secret lives in the edge function.
+    var HCAPTCHA_SITEKEY = '113e2b40-ab96-4f1c-b61c-b084bc7a8758';
+    var captchaId = null;
+    function initCaptcha() {
+      if (captchaId === null) captchaId = hcaptcha.render('captcha', { sitekey: HCAPTCHA_SITEKEY });
+    }
+    // A cached hCaptcha script can finish before this one and miss its callback.
+    if (window.hcaptcha && hcaptcha.render) initCaptcha();
+
+    var form = document.getElementById('form');
+    var submitBtn = document.getElementById('submit');
+    var errorBox = document.getElementById('error');
+    var emailBox = document.getElementById('email');
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.add('show');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      errorBox.classList.remove('show');
+      emailBox.classList.remove('invalid');
+
+      var email = emailBox.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        emailBox.classList.add('invalid');
+        emailBox.focus();
+        return showError('Please enter a valid email address.');
+      }
+      if (captchaId === null) return showError('The human check is still loading. Please try again in a moment.');
+      var token = hcaptcha.getResponse(captchaId);
+      if (!token) return showError('Please tick the box to confirm you are human.');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Adding you...';
+
+      fetch(REGISTER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, wish: document.getElementById('wish').value.trim(), captcha: token })
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok) throw new Error(data.error || 'failed');
+        });
+      }).then(function () {
+        form.style.display = 'none';
+        document.getElementById('success').classList.add('show');
+        if (window.gtag) gtag('event', 'web_beta_signup');
+      }).catch(function (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Count me in';
+        hcaptcha.reset(captchaId);
+        showError(err.message === 'captcha_failed'
+          ? 'The human check failed. Please try again.'
+          : 'Something went wrong. Please try again.');
+      });
+    });
+  </script>
+</body>
+</html>
