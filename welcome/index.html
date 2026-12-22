@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Welcome to KeepyCash: Create Your Account</title>
-  <meta name="description" content="Your KeepyCash purchase is confirmed. Create your account, download the app and start keeping more of your cash tonight." />
+  <meta name="description" content="Thank you for joining KeepyCash. Create your account, download the app and start keeping more of your cash tonight." />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-itunes-app" content="app-id=6760102114" />
   <meta property="og:type" content="website" />
@@ -263,7 +263,7 @@
 
   <main class="hero">
     <div>
-      <span class="eyebrow">✓ Payment confirmed</span>
+      <span class="eyebrow">✓ Thank you</span>
       <h1>You're in.<br />Now let's <em>find your money.</em></h1>
       <p class="lead">Most people find more than we cost in <strong>forgotten subscriptions and $5 leaks</strong> in their first week.</p>
       <p class="lead">Three quick steps and you'll be logging away.</p>
@@ -297,7 +297,7 @@
         <div class="field">
           <label for="email">Email</label>
           <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required />
-          <div class="hint">Use the same email you paid with.</div>
+          <div class="hint">Use the same email you used at checkout.</div>
         </div>
         <div class="field">
           <label for="password">Password</label>
@@ -391,7 +391,7 @@
       if (has(flag)) return;
 
       var page = last && last.page ? last.page.replace(/\.html$/, '') : '(unknown)';
-      var TRIALS = { '/': '1_month', '/index': '1_month', '/BF': '3_month' };
+      var TRIALS = { '/': '1_month', '/index': '1_month', '/index2': '1_month', '/BF': '3_month' };
       var trialLength = TRIALS[page] || '(unknown)';
       if (window.gtag) gtag('event', 'trial_start', {
         trial_length: trialLength,
