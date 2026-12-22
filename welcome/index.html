@@ -197,15 +197,40 @@
     .success .note:empty { display: none; }
     .success .badges { margin: 22px 0 4px; }
 
-    .redeem { display: none; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
-    .redeem.show { display: block; }
-    .redeem a {
-      display: block; font-weight: 700; text-decoration: none; color: var(--primary);
-      border: 1.5px solid var(--primary); border-radius: 100px; padding: 12px 20px;
-      transition: background .2s;
+    /* ACTIVATE FLOW (body.has-redeem): shown when RevenueCat passes a redemption
+       link. Logging in alone does NOT attach the web purchase, so the page is
+       built around getting the Activate button tapped. */
+    .activate { display: none; text-align: left; }
+    .has-redeem .activate { display: block; }
+    .has-redeem .success .tick, .has-redeem .plain-success { display: none; }
+    .has-redeem .steps .badges, .has-redeem .download { display: none; }
+    .has-redeem .success h2 { font-size: 28px; line-height: 1.15; }
+    .activate ol { list-style: none; margin-top: 18px; }
+    .activate li { padding: 18px 0; border-top: 1px solid var(--border); }
+    .activate h3 { font-family: var(--font-display); font-size: 18px; line-height: 1.3; display: flex; gap: 10px; align-items: center; }
+    .activate h3 b {
+      flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff;
+      font-size: 14px; display: flex; align-items: center; justify-content: center;
     }
-    .redeem a:hover { background: var(--primary-bg); }
-    .redeem .hint { margin-top: 8px; }
+    .activate .badges { margin: 14px 0 0; }
+    .activate li.go { background: var(--primary-bg); border: 2px solid var(--primary); border-radius: 18px; padding: 18px 16px; margin-bottom: 4px; }
+    .activate-btn {
+      display: block; margin-top: 14px; padding: 20px 16px; border-radius: 100px;
+      background: var(--primary); color: #fff; font-size: 20px; font-weight: 800; text-align: center; text-decoration: none;
+      box-shadow: 0 10px 28px rgba(30,90,62,0.35); animation: nudge 2s ease-in-out infinite;
+    }
+    .activate-btn:hover { background: var(--primary-variant); }
+    @keyframes nudge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+    @media (prefers-reduced-motion: reduce) { .activate-btn { animation: none; } }
+    .success .activate .warn strong { word-break: normal; }
+    .success .activate .small strong { word-break: normal; overflow-wrap: anywhere; }
+    .on-ios .activate .google, .on-android .activate .apple { display: none; }
+    .activate .small { font-size: 14px; margin-top: 10px; }
+    .activate .warn { font-size: 15px; margin-top: 12px; color: var(--text); }
+    .activate .help { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #fff; font-size: 14px; color: var(--text); }
+    .activate .help.show { display: block; }
+    .done .hero { grid-template-columns: minmax(0, 520px); justify-content: center; padding-top: 28px; }
+    .done .intro { display: none; }
 
     /* Official store badges. Google's PNG has built-in padding, so it runs taller
        and is pulled in with negative margin to line its artwork up with Apple's. */
@@ -234,6 +259,8 @@
       .hero { grid-template-columns: 1fr; gap: 32px; padding: 36px 20px 48px; }
       .card { padding: 24px 20px; }
       .download { padding: 48px 20px 56px; }
+      .has-redeem .intro .steps, .has-redeem .intro .trust, .has-redeem .intro .lead { display: none; }
+      .has-redeem .hero { gap: 12px; }
     }
   </style>
 
@@ -262,7 +289,7 @@
   <nav><div class="logo">Keepy<span>Cash</span></div></nav>
 
   <main class="hero">
-    <div>
+    <div class="intro">
       <span class="eyebrow">✓ Thank you</span>
       <h1>You're in.<br />Now let's <em>find your money.</em></h1>
       <p class="lead">Most people find more than we cost in <strong>forgotten subscriptions and $5 leaks</strong> in their first week.</p>
@@ -280,7 +307,7 @@
             </a>
           </div>
         </div></li>
-        <li><div><strong>Log in and start keeping more</strong><span>Use the same email and password you set here.</span></div></li>
+        <li><div><strong id="step3-title">Log in and start keeping more</strong><span id="step3-text">Use the same email and password you set here.</span></div></li>
       </ol>
 
       <div class="trust">
@@ -317,8 +344,9 @@
       <div class="success" id="success" aria-live="polite">
         <div class="tick">✓</div>
         <h2 id="success-title">Your account is ready</h2>
-        <p>Download KeepyCash and log in with <strong id="success-email"></strong>.</p>
         <div class="note" id="success-note"></div>
+        <div class="plain-success">
+        <p>Download KeepyCash and log in with <strong id="success-email"></strong>.</p>
         <div class="badges">
           <a class="apple" data-store="apple" href="https://apps.apple.com/us/app/keepycash-budget-planner/id6760102114" target="_blank" rel="noopener">
             <img src="/assets/badges/app-store.svg" alt="Download on the App Store" width="144" height="48" />
@@ -327,9 +355,33 @@
             <img src="/assets/badges/google-play.png" alt="Get it on Google Play" width="184" height="71" />
           </a>
         </div>
-        <div class="redeem" id="redeem">
-          <a id="redeem-link" href="#">Already installed? Activate your purchase &rarr;</a>
-          <div class="hint">Open this on the phone where KeepyCash is installed.</div>
+        </div>
+
+        <div class="activate">
+          <p>Connect the app to what you just signed up for.</p>
+          <ol>
+            <li>
+              <h3><b>1</b>Install KeepyCash</h3>
+        <div class="badges">
+          <a class="apple" data-store="apple" href="https://apps.apple.com/us/app/keepycash-budget-planner/id6760102114" target="_blank" rel="noopener">
+            <img src="/assets/badges/app-store.svg" alt="Download on the App Store" width="144" height="48" />
+          </a>
+          <a class="google" data-store="google" href="https://play.google.com/store/apps/details?id=com.jpredman27.keepycash" target="_blank" rel="noopener">
+            <img src="/assets/badges/google-play.png" alt="Get it on Google Play" width="184" height="71" />
+          </a>
+        </div>
+            </li>
+            <li class="go">
+              <h3><b>2</b>Come back and tap this</h3>
+              <a class="activate-btn" id="activate-link" href="#">Activate KeepyCash &rarr;</a>
+              <p class="warn"><strong>Do this before you choose anything in the app.</strong> You've already signed up, so you don't need to start another trial or pay again.</p>
+              <div class="help" id="activate-help"></div>
+            </li>
+            <li>
+              <h3><b>3</b>Log in if asked</h3>
+              <p class="small">If the app asks for your details, enter <strong id="activate-email"></strong> and your KeepyCash password.</p>
+            </li>
+          </ol>
         </div>
       </div>
     </div>
@@ -416,7 +468,17 @@
     var params = new URLSearchParams(location.search);
     var rcAppUserId = (params.get('app_user_id') || '').slice(0, 200);
     var redeemUrl = params.get('redeem_url') || '';
-    if (/^\s*(javascript|data|vbscript):/i.test(redeemUrl)) redeemUrl = '';
+    // Only ever link to RevenueCat's own redemption scheme.
+    if (!/^rc-[a-z0-9]+:\/\/redeem_web_purchase\?/i.test(redeemUrl)) redeemUrl = '';
+
+    if (redeemUrl) {
+      document.body.classList.add('has-redeem');
+      document.getElementById('step3-title').textContent = 'Come back and tap Activate';
+      document.getElementById('step3-text').textContent = 'This connects the app to what you just signed up for.';
+    }
+    // Remembers that the account is made, so coming back from the app store to a
+    // reloaded page shows the Activate button again, not an empty form.
+    var DONE_KEY = 'kc_welcome_done_' + rcAppUserId;
 
     var form = document.getElementById('form');
     var submitBtn = document.getElementById('submit');
@@ -435,10 +497,39 @@
       document.getElementById('success-email').textContent = email;
       document.getElementById('success-note').textContent = note || '';
       if (redeemUrl) {
-        document.getElementById('redeem-link').href = redeemUrl;
-        document.getElementById('redeem').classList.add('show');
+        document.getElementById('success-title').textContent = 'One last tap to finish';
+        document.getElementById('activate-email').textContent = email;
+        document.getElementById('activate-link').href = redeemUrl;
+        document.body.classList.add('done');
+        document.title = 'Tap to activate KeepyCash';
+        if (rcAppUserId) { try { localStorage.setItem(DONE_KEY, email); } catch (e) {} }
+        window.scrollTo(0, 0);
       }
       document.getElementById('success').classList.add('show');
+    }
+
+    var help = document.getElementById('activate-help');
+    var onPhone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+      || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    if (onPhone) document.body.classList.add(/Android/i.test(navigator.userAgent) ? 'on-android' : 'on-ios');
+    if (!onPhone) {
+      help.textContent = 'On a computer? Install KeepyCash on your phone, then open your sign-up email there and tap the link in it to activate.';
+      help.classList.add('show');
+    }
+    document.getElementById('activate-link').addEventListener('click', function () {
+      if (window.gtag) gtag('event', 'redeem_click', { page: 'welcome', transport_type: 'beacon' });
+      // Still looking at this page a moment later means the app didn't open.
+      setTimeout(function () {
+        if (document.hidden || !onPhone) return;
+        help.textContent = 'App didn\u2019t open? Check KeepyCash is installed, then tap the button again. Still stuck? Open your sign-up email on this phone and tap the link in it, or email support@keepycash.com.';
+        help.classList.add('show');
+      }, 2500);
+    });
+
+    if (redeemUrl && rcAppUserId) {
+      var doneEmail = '';
+      try { doneEmail = localStorage.getItem(DONE_KEY) || ''; } catch (e) {}
+      if (doneEmail) showSuccess(doneEmail, 'Your account is ready', '');
     }
 
     form.addEventListener('submit', function (e) {
@@ -483,7 +574,7 @@
           || (!err && user && user.identities && user.identities.length === 0);
 
         if (exists) {
-          showSuccess(email, 'You already have an account', 'Just log in with your existing password in the app.');
+          showSuccess(email, 'You already have an account', 'You already had an account, so use your existing password in the app.');
           if (window.gtag) gtag('event', 'web_purchase_signup_existing');
           return;
         }
