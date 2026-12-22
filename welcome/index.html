@@ -391,7 +391,7 @@
       if (has(flag)) return;
 
       var page = last && last.page ? last.page.replace(/\.html$/, '') : '(unknown)';
-      var TRIALS = { '/': '1_month', '/index': '1_month', '/index2': '1_month', '/BF': '3_month' };
+      var TRIALS = { '/': '1_month', '/index': '1_month', '/index2': '1_month', '/index-old': '1_month', '/BF': '3_month' };
       var trialLength = TRIALS[page] || '(unknown)';
       if (window.gtag) gtag('event', 'trial_start', {
         trial_length: trialLength,

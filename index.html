@@ -13,11 +13,13 @@
   <meta property="og:url" content="https://keepycash.com/" />
   <meta property="og:title" content="KeepyCash: See Exactly Where Your Money Goes" />
   <meta property="og:description" content="Track spending in seconds and find the money you didn't know you had. 30-day money-back guarantee." />
-  <meta property="og:image" content="https://keepycash.com/assets/debt/05.png" />
+  <meta property="og:image" content="https://keepycash.com/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="KeepyCash: See Exactly Where Your Money Goes" />
   <meta name="twitter:description" content="Track spending in seconds and find the money you didn't know you had. 30-day money-back guarantee." />
-  <meta name="twitter:image" content="https://keepycash.com/assets/debt/05.png" />
+  <meta name="twitter:image" content="https://keepycash.com/assets/og-card.png" />
 
   <script type="application/ld+json">
   {
@@ -73,10 +75,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How do I get the app after I buy?",
+            "name": "How do I get the app?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Check your email after checkout, then download KeepyCash from the App Store or Google Play and sign in. Your full access is waiting."
+              "text": "Right after checkout you create your account on the next page. Then download KeepyCash from the App Store or Google Play and log in with the same email and password."
             }
           },
           {
@@ -157,7 +159,7 @@
     gtag('config', 'G-VT8YBKWKXT');
   </script>
 
-  <link rel="preload" as="image" href="assets/debt/05.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/debt/insights-hero.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&display=swap" rel="stylesheet" />
@@ -767,6 +769,44 @@
   <!-- End Meta Pixel Code -->
 
   <script src="/assets/js/kc-purchase.js"></script>
+  <style>
+    /* INDEX2: shorter page, app visible in the first phone screen */
+    .hero { padding-top: 28px; padding-bottom: 48px; }
+    .hero h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -1.2px; margin-bottom: 14px; }
+    .hero p.lead { margin-bottom: 0; }
+    .hero .trust { margin-top: 14px; }
+    .hero-shot {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(21,32,26,0.14), 0 2px 8px rgba(21,32,26,0.06);
+    }
+    .center { text-align: center; }
+    .founder-row { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; }
+    .founder-row img { display: block; width: 100%; height: auto; border-radius: 16px; }
+    .founder-row p:last-child { margin-bottom: 0; }
+    .store-badges { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 14px; }
+    .store-badges img { display: block; width: auto; }
+    .store-badges .apple img { height: 44px; }
+    .store-badges .google img { height: 65px; }
+    @media (min-width: 861px) {
+      .hero-grid { grid-template-columns: 1.3fr 1fr; align-items: center; }
+    }
+    @media (max-width: 860px) { .hero-grid { gap: 24px; } }
+    @media (max-width: 560px) {
+      .hero { padding-top: 22px; }
+      .hero .hero-cta { margin-top: 18px; }
+      section { padding: 44px 0; }
+      .founder-row { grid-template-columns: 1fr; gap: 20px; }
+      .founder-row img { max-width: 260px; margin: 0 auto; }
+      .features.four { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .feature { padding: 16px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -774,277 +814,142 @@
     <div class="logo">Keepy<span>Cash</span></div>
   </nav>
 
-  <!-- ===== HERO ===== -->
+  <!-- ===== HERO (no fade-in, so it shows straight away) ===== -->
   <section class="hero">
     <div class="wrap wide">
       <div class="hero-grid">
-        <div class="fade">
-          <span class="eyebrow">Money disappearing faster than it should?</span>
-          <h1>How to go from worried about money to complete clarity &amp; control in 30 days,  <span class="hl">without cutting out trips to your favourite coffee shop</span></h1>
-          <p class="lead">Meet KeepyCash: a spending tracker app that takes seconds to use and helps you see where your money goes, so you can keep more of it.</p>
+        <div>
+          <h1>See where your money <span class="hl">actually goes.</span></h1>
+          <p class="lead">Log spending in seconds. KeepyCash builds the budget for you.</p>
           <div class="cta-block hero-cta">
             <a class="btn" data-cta="hero" href="https://pay.rev.cat/bcytrhiyhmswyjxl/?package_id=%24rc_annual&skip_purchase_success=true" target="_blank" rel="noopener">Start my free month &rarr;</a>
-            <div class="btn-sub">$0 today. Founder price $19.99/year if you join by 31 January.</div>
+            <div class="btn-sub">$0 today, then $19.99/year. Founder price ends 31 Jan.</div>
           </div>
-          <div class="trust"><span>No bank linking</span><span>Builds your budget for you</span><span>2,000+ Aussie parents</span></div>
-          <div class="quote hero-quote">
-            <p>"I've tried every budgeting app out there. KeepyCash is the first one that actually made me stick to my budget for more than a week."</p>
-            <span class="who">Stevie T.</span>
-          </div>
+          <div class="trust"><span>No bank linking</span><span>No ads</span><span>2,000+ Aussie parents</span></div>
         </div>
-        <div class="fade">
-          <img class="shot" src="assets/debt/budget-v2.webp" width="720" height="1422" fetchpriority="high"
-               alt="KeepyCash Family Budget screen showing monthly bills like rent, childcare and insurance, with Fun Money categories below" />
+        <div>
+          <img class="hero-shot" src="/assets/debt/insights-hero.webp" width="720" height="990" fetchpriority="high"
+               alt="KeepyCash Insights screen: a Where Your Money Went chart splitting $6,418 of income into bills, everyday spending and $1,008 kept" />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== THE HOOK ===== -->
+  <!-- ===== PROOF ===== -->
   <section class="surface">
     <div class="wrap fade">
-      <h2>If you&rsquo;re a busy parent worried that your money disappears faster than it should&hellip;</h2>
-      <p>Then I&rsquo;m about to share how to easily see where your money&rsquo;s going, so you can keep more of it than ever. (It&rsquo;s like finding &ldquo;lost&rdquo; money in your account!)</p>
-      <p><strong>In less than 60 seconds per day.</strong></p>
-      <p>Using one of the &ldquo;easy-track&rdquo; options that work for the busiest (even most ADHD) parents.</p>
-      <p>There&rsquo;s no other spending tracker app (that I know of) that makes tracking your money this easy, and even alerts you when you&rsquo;re near somewhere that&rsquo;s cost you money before! We call that feature <strong>GuardianMode</strong>.</p>
-      <p>It even works for those who feel they&rsquo;re bad with money or have never tracked a dollar in their life. And you might be happy to know&hellip; you&rsquo;ll never have to look at a spreadsheet!</p>
-      <p>If you can spare 60 seconds per day, you can get clear on where your money&rsquo;s going, so you can keep more of it - which can help all of us during this crazy cost of living crisis.</p>
-      <div class="callout">I&rsquo;m certain KeepyCash will help you find <strong>hundreds, even thousands of dollars</strong> you didn&rsquo;t realise you were spending&hellip;</div>
-      <p>Because when I casually &ldquo;launched&rdquo; this app in a few Facebook groups&hellip; it took off like a rocket! It&rsquo;s already helped over <strong>2,000 busy Aussie parents</strong> (like me) finally get control of their money, make savings and even start clearing debt.</p>
-      <p><strong>Though first, let me introduce myself&hellip;</strong></p>
+      <h2>What people are saying</h2>
+      <div class="quote">
+        <p>"I've tried every budgeting app out there. KeepyCash is the first one that actually made me stick to my budget for more than a week."</p>
+        <span class="who">Stevie T.</span>
+      </div>
+      <div class="quote">
+        <p>"Super easy interface! Already appreciating the insight it gives. Great price when compared to other budget apps."</p>
+        <span class="who">Hollrobo, App Store review</span>
+      </div>
+      <div class="quote">
+        <p>"Simple tracking method no extra jargon just a simple way to keep track of your finances and stop you from spending all those little costs you don't realise you have!"</p>
+        <span class="who">Luke Z.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section>
+    <div class="wrap fade">
+      <h2 class="center">Four quick ways to track</h2>
+      <p class="center">Less than a minute a day. Use whichever suits you.</p>
+      <div class="features four">
+        <div class="feature"><span class="ic">⌨️</span><h3>Type it</h3><p>Amount, payee, done.</p></div>
+        <div class="feature"><span class="ic">🎙️</span><h3>Say it</h3><p>For when your hands are full.</p></div>
+        <div class="feature"><span class="ic">🧾</span><h3>Scan it</h3><p>Point your camera at a receipt.</p></div>
+        <div class="feature"><span class="ic">📱</span><h3>Screenshot it</h3><p>Log a whole statement at once. The image is never stored.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface">
+    <div class="wrap wide">
+      <div class="showcase fade">
+        <div class="show-img">
+          <img class="shot" src="/assets/debt/budget-v2.webp" width="720" height="1422" loading="lazy"
+               alt="KeepyCash Family Budget screen showing monthly bills like rent, childcare and insurance, with Fun Money categories below" />
+        </div>
+        <div class="show-text">
+          <h3>Track your spending. Get a budget built for you.</h3>
+          <p>Most budgeting apps want a whole Sunday afternoon of setup before you can start. With KeepyCash you just log what you spend, and it builds the budget in the background.</p>
+          <ul class="ticks">
+            <li>See the subscription you forgot about</li>
+            <li>Get a heads-up before you overspend</li>
+            <li>No spreadsheets, and no need to be good with money</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ===== FOUNDER ===== -->
   <section>
     <div class="wrap fade founder">
-      <h2>Hi, I&rsquo;m James, and I built KeepyCash :)</h2>
-      <img src="assets/debt/james-carl.webp" width="900" height="900" loading="lazy"
-           style="display:block; width:100%; max-width:460px; height:auto; margin:8px auto 20px;"
-           alt="James and his mate Carl, KeepyCash's first guinea pig, in a selfie with handwritten annotations" />
-      <p>Why?</p>
-      <p>Because I was struggling with money.</p>
-      <p>Balancing our income, mortgage, two young kids, car payments and all the other expenses that come with a &ldquo;full life&rdquo; was getting on top of me.</p>
-      <p>I looked for ways to help me see where my money was going, so I could make it last a full month - no stress!</p>
-      <p>That&rsquo;s when I found budgeting apps. At first, the one I used was great. I started tracking my money, making savings and not worrying if all my bills were covered.</p>
-      <p>But then the big-name budgeting app I was using started charging more and more. Until one day, they asked for <strong>$180 per YEAR!</strong></p>
-      <p>All I wanted was to track my spending and find out where my money was going&hellip; so I could stop worrying if I had enough money to pay my (ever-rising) bills.</p>
-      <p class="aside">The cost of living&rsquo;s gone MAD! Thank you, Mr &amp; Mrs Politician.</p>
-      <p>So, with two decades of software engineering under my belt, I had an obvious idea:</p>
-      <p class="quoteline">&ldquo;I&rsquo;ll make my own, make it better and more affordable.&rdquo;</p>
-      <p>And KeepyCash was born&hellip;</p>
-    </div>
-  </section>
-
-  <!-- ===== THE APP ===== -->
-  <section class="surface">
-    <div class="wrap wide">
-      <div class="showcase fade">
-        <div class="show-img">
-          <img class="shot" src="assets/debt/04.webp" width="720" height="1558" loading="lazy"
-               alt="Add Transaction screen logging a $34.99 expense at KFC under Dining Out, with $120 left in that category" />
-        </div>
-        <div class="show-text">
-          <span class="tag">Simple, yet powerful</span>
-          <h3>A spending tracker built for busy parents.</h3>
-          <p>KeepyCash is designed to help busy parents keep more of what they work so hard to earn.</p>
-          <p>Plus, it&rsquo;s the <strong>only spending tracker app around that&rsquo;ll also build your budget FOR you.</strong></p>
-          <p>That&rsquo;s right&hellip;</p>
+      <div class="founder-row">
+        <img src="/assets/debt/james-carl.webp" width="900" height="900" loading="lazy"
+             alt="James and his mate Carl, KeepyCash's first guinea pig, in a selfie with handwritten annotations" />
+        <div>
+          <h2>Hi, I&rsquo;m James. I built KeepyCash :)</h2>
+          <p>With a mortgage, two young kids and car payments, I was struggling to make our money last the month. A budgeting app helped, until it went up to <strong>$180 a year</strong>.</p>
+          <p>So after two decades as a software engineer, I built my own. Tracking our spending made me check our insurance bill. A quick search and I halved it.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap fade">
-      <h2>The BIG difference between KeepyCash and all the other big budgeting apps</h2>
-      <p>(Apart from us only being about &#8533; of the cost &#128521;)</p>
-      <p>Instead of killing off an entire Sunday afternoon going through your bank statements and bills to create a budget&hellip;</p>
-      <p>&hellip;before you get the chance to track a single penny&hellip;</p>
-      <p>&hellip;only to become overwhelmed, quit, and feel like you&rsquo;ve failed or are bad with money&hellip;</p>
-      <div class="callout">KeepyCash lets you spend <strong>less than a minute per day</strong> tracking your spending - while it builds a budget FOR YOU in the background!</div>
-      <p>SO easy, right?!</p>
-      <p>Whether you&rsquo;re good with money or not - doesn&rsquo;t matter. You shouldn&rsquo;t have to feel like you&rsquo;re halfway to becoming an accountant just to get a grip on where your money is going.</p>
-      <p>All it takes is using KeepyCash to help you build one simple, yet powerful habit:</p>
-      <p class="quoteline" style="text-align:center">Tracking Your Spending</p>
-      <p>Having a simple budget and an easy way to stick to it helps me and thousands of other parents stay on top of our finances&hellip; instead of them spiralling out of control.</p>
-    </div>
-  </section>
-
-  <!-- ===== 4 WAYS ===== -->
+  <!-- ===== PRICE ===== -->
   <section class="surface">
     <div class="wrap fade">
-      <h2 style="text-align:center">Oh, and it gets easier. There are 4 quick ways to track.</h2>
-      <div class="features four">
-        <div class="feature"><span class="ic">⌨️</span><h3>Type it</h3><p>Amount, payee, done. A few seconds, tops.</p></div>
-        <div class="feature"><span class="ic">🎙️</span><h3>Say it</h3><p>Voice command for when your hands are full.</p></div>
-        <div class="feature"><span class="ic">🧾</span><h3>Scan it</h3><p>Scan a receipt with your camera.</p></div>
-        <div class="feature"><span class="ic">📱</span><h3>Screenshot it</h3><p>Snap your bank statement to log many at once. The image is <strong>NOT stored</strong>: perfect privacy.</p></div>
-      </div>
-      <p style="text-align:center; margin-top:18px;">Just do what works for you :)</p>
-    </div>
-  </section>
-
-  <!-- ===== INSIGHTS ===== -->
-  <section>
-    <div class="wrap wide">
-      <div class="showcase flip fade">
-        <div class="show-img">
-          <img class="shot" src="assets/debt/05.webp" width="720" height="1558" loading="lazy"
-               alt="Where Your Money Went chart flowing income into bills, everyday spending and money kept, with a Top Payees chart below" />
-        </div>
-        <div class="show-text">
-          <span class="tag">The Insights tab</span>
-          <h3>Clarity and control of your money&hellip; finally.</h3>
-          <p>KeepyCash shows you, in simple terms, exactly where your money is going. Just use the &ldquo;Insights&rdquo; tab in the app.</p>
-          <p>With a glance, you might see:</p>
-          <ul class="ticks">
-            <li>A subscription you&rsquo;d forgotten about that can be cut for immediate savings</li>
-            <li>A car insurance bill that&rsquo;s risen instead of dropping, even though you&rsquo;ve never had an accident</li>
-            <li>An easy saving on groceries or takeouts, without living off rice and beans (no offence if you love rice and beans)</li>
-          </ul>
-          <div class="win">A quick search and I halved my insurance bill, <strong>saving hundreds</strong>. This literally happened to me!</div>
-        </div>
-      </div>
-      <p class="fade" style="text-align:center; max-width:560px; margin:8px auto 0;">Parents like me, and you, are finding lost money. Join in the fun!</p>
-    </div>
-  </section>
-
-  <!-- ===== SOCIAL PROOF ===== -->
-  <section class="surface">
-    <div class="wrap fade">
-      <h2>Look at what they&rsquo;re saying&hellip;</h2>
-      <div class="quote">
-        <p>"Downloaded as a referral from a friend and really does help. Simple tracking method no extra jargon just a simple way to keep track of your finances and stop you from spending all those little costs you don't realise you have! Highly recommend"</p>
-        <span class="who">Luke Z.</span>
-      </div>
-      <div class="quote">
-        <p>"I've tried every budgeting app out there. KeepyCash is the first one that actually made me stick to my budget for more than a week."</p>
-        <span class="who">Stevie T.</span>
-      </div>
-      <div class="quote">
-        <p>"Never thought I'd say that about a finance app. KeepyCash makes budgeting feel rewarding instead of painful."</p>
-        <span class="who">Nicole M.</span>
-      </div>
-      <div class="quote">
-        <p>"Exactly what a budgeting app should be. Simple, powerful, and it finally got me on top of my money. Love it!"</p>
-        <span class="who">Alex G.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== PRICE + PROMISE ===== -->
-  <section>
-    <div class="wrap fade">
-      <h2>Here&rsquo;s what it costs</h2>
-      <p>Like I said, I was paying $180 a year for an app that did less than what I&rsquo;ve built KeepyCash to do. And it was hard to use.</p>
-      <p>I&rsquo;ve dumped nearly two decades of my software engineering experience into this app to make it as smooth, easy, and effective as possible.</p>
-      <p>And it won&rsquo;t cost you anywhere near $180 (although I do believe it&rsquo;s worth double that because of how much money it can save you).</p>
-      <p>Better still, <strong>your first 30 days are free.</strong> Try it, see what it finds, and you won&rsquo;t pay a cent until your trial ends.</p>
-      <p>This is my founder price, and it&rsquo;s only open until <strong>31 January</strong>. Join before then and it&rsquo;s yours for as long as you stay.</p>
-
+      <h2 class="center">Try it free for 30 days</h2>
       <div class="price-card">
-        <div class="price-free">30-day free trial</div>
+        <div class="price-free">30 days free</div>
         <div class="price-old">Big-name budgeting app: $180/year</div>
-        <div class="price-deadline">Founder price, open until 31 January</div>
         <div class="price-now">$19.99<small> / year</small></div>
-        <div class="price-perday">Less than six cents per day. Unrestricted, unlimited use. Keep this price for as long as you stay.</div>
-        <a class="btn" data-cta="pricing" href="https://pay.rev.cat/bcytrhiyhmswyjxl/?package_id=%24rc_annual&skip_purchase_success=true" target="_blank" rel="noopener">Get KeepyCash for $19.99/year &rarr;</a>
-        <div class="btn-sub">$0 today. Everything included. No ads, no upsells.</div>
+        <div class="price-perday">Less than six cents a day. Join by 31 January and keep this founder price for as long as you stay.</div>
+        <a class="btn" data-cta="pricing" href="https://pay.rev.cat/bcytrhiyhmswyjxl/?package_id=%24rc_annual&skip_purchase_success=true" target="_blank" rel="noopener">Start my free month &rarr;</a>
+        <div class="btn-sub">$0 today. Everything included. No ads.</div>
       </div>
 
-      <p style="margin: 28px 0;">I told you I&rsquo;d make it affordable for everyone! An app designed to help you keep more money shouldn&rsquo;t cost the earth. 6&cent; to potentially find over $1,000, I believe, is a great deal.</p>
-    </div>
-  </section>
-  <!-- ===== RECAP ===== -->
-  <section class="surface">
-    <div class="wrap fade">
-      <p>Now you&rsquo;ve seen that KeepyCash is the only spending tracker app that&rsquo;ll build a budget for you, saving you hours of frustration as well as money&hellip; and makes it easy for you to finally see where your money is going.</p>
-      <p>You&rsquo;ve seen that it can work for busy parents, even if they&rsquo;ve never budgeted before or tracked a single dollar. And that it&rsquo;s even great for &lsquo;budget nerds&rsquo; like me who (weirdly) want to get into the weeds of creating a budget from scratch.</p>
-      <p>KeepyCash can help anyone get good with money&hellip; and keep more of it. I&rsquo;ve made it smooth and simple. You know how much the big apps are charging, and how much less KeepyCash is right now.</p>
-      <p>So if you want an easy way to see where your money&rsquo;s going, so you can keep more of it for your family, click the button below to download it today (works on iPhone &amp; Android):</p>
-      <div class="cta-block">
-        <a class="btn" data-cta="recap" href="https://pay.rev.cat/bcytrhiyhmswyjxl/?package_id=%24rc_annual&skip_purchase_success=true" target="_blank" rel="noopener">See where my money&rsquo;s going &rarr;</a>
-        <div class="btn-sub">30 days free, then $19.99/year. Founder price ends 31 January.</div>
-      </div>
-
-      <h2 style="margin-top:48px;">What happens next</h2>
+      <h2 style="margin-top:44px;">What happens next</h2>
       <ol class="steps">
-        <li><span class="n">1</span><div><h3>Start your free month</h3><p>Secure checkout, $0 today. Takes about a minute.</p></div></li>
-        <li><span class="n">2</span><div><h3>Check your email</h3><p>Your account details land in your inbox straight away.</p></div></li>
-        <li><span class="n">3</span><div><h3>Download &amp; log your first expense</h3><p>Get KeepyCash on iPhone or Android, sign in, and log today&rsquo;s spending in under a minute.</p></div></li>
+        <li><span class="n">1</span><div><h3>Start your free month</h3><p>Secure checkout, $0 today.</p></div></li>
+        <li><span class="n">2</span><div><h3>Create your account</h3><p>On the very next page. Use the same email as checkout.</p></div></li>
+        <li><span class="n">3</span><div><h3>Download the app and log in</h3><p>iPhone or Android. Log today&rsquo;s spending in under a minute.</p></div></li>
         <li><span class="n">4</span><div><h3>Day 30: your founder price starts</h3><p>$19.99 for the year. Cancel before then and you pay nothing.</p></div></li>
       </ol>
     </div>
   </section>
 
-  <!-- ===== GOT DEBT? SIDE NOTE ===== -->
-  <section class="surface">
-    <div class="wrap wide">
-      <div class="sidenote fade">
-        <div class="intro">
-          <span class="eyebrow">Oh, and one more thing</span>
-          <h2>Got debt? <span class="hl">We can help with that too.</span></h2>
-          <p>Credit cards, car loans, personal loans. The same app has a built-in Debt Tracker that shows you exactly how much interest every payment saves, and turns paying it off into a path you can see yourself walking. Included in the same $19.99.</p>
-        </div>
-
-        <div class="showcase">
-          <div class="show-img">
-            <img class="shot" src="assets/debt/01.webp" width="720" height="1558" loading="lazy"
-                 alt="KeepyCash Debts screen showing $24,610 still owed, 48% paid off and $3,174 in interest saved across several cards and a paid-off car loan" />
-          </div>
-          <div class="show-text">
-            <span class="tag">Every card &amp; loan, one screen</span>
-            <h3>See what you owe. Then watch it shrink.</h3>
-            <p>Add every debt and see the whole picture: what's left, what's paid off, and a running "interest saved" number that only goes up.</p>
-          </div>
-        </div>
-
-        <div class="showcase flip">
-          <div class="show-img">
-            <img class="shot" src="assets/debt/02.webp" width="720" height="1558" loading="lazy"
-                 alt="Debt payoff journey: a winding path from a rain cloud to sunshine, 40.1% filled in for an Amex card" />
-          </div>
-          <div class="show-text">
-            <span class="tag">Your payoff journey</span>
-            <h3>Every payment is a step toward sunshine.</h3>
-            <p>Each debt gets its own path from rain cloud to sun. Every payment fills in more of the road, with your debt-free date right there.</p>
-          </div>
-        </div>
-
-        <div class="showcase">
-          <div class="show-img">
-            <img class="shot" src="assets/debt/03.webp" width="720" height="1558" loading="lazy"
-                 alt="Payment logged: $6.50 gone, saving $0.79 in interest you will never pay" />
-          </div>
-          <div class="show-text">
-            <span class="tag">Small payments, real wins</span>
-            <h3>"$6.50 gone. That's $0.79 in interest you'll never pay."</h3>
-            <p>Every payment shows the interest it just wiped out. And the money you free up by tracking your spending? Point it here and watch it work.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  <!-- ===== DEBT ===== -->
   <section>
-    <div class="wrap fade">
-      <div class="cta-block">
-        <a class="btn" data-cta="post-debt" href="https://pay.rev.cat/bcytrhiyhmswyjxl/?package_id=%24rc_annual&skip_purchase_success=true" target="_blank" rel="noopener">See where my money&rsquo;s going &rarr;</a>
-        <div class="btn-sub">30 days free, then $19.99/year. Founder price ends 31 January.</div>
+    <div class="wrap wide">
+      <div class="showcase flip fade">
+        <div class="show-img">
+          <img class="shot" src="/assets/debt/01.webp" width="720" height="1558" loading="lazy"
+               alt="KeepyCash Debts screen showing $24,610 still owed, 48% paid off and $3,174 in interest saved across several cards and a paid-off car loan" />
+        </div>
+        <div class="show-text">
+          <h3>Got debt? We can help with that too.</h3>
+          <p>The built-in Debt Tracker puts every card and loan on one screen and shows how much interest each payment saves. It&rsquo;s included in the same $19.99.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ===== FAQ ===== -->
-  <section>
+  <section class="surface">
     <div class="wrap fade">
       <h2>Straight answers</h2>
       <div class="faq">
         <details>
-          <summary>How do I get the app after I buy?</summary>
-          <p>Check your email after checkout, then download KeepyCash from the App Store or Google Play and sign in. Your full access is waiting.</p>
+          <summary>How do I get the app?</summary>
+          <p>Right after checkout you create your account on the next page. Then download KeepyCash from the App Store or Google Play and log in with the same email and password.</p>
         </details>
         <details>
           <summary>Do I have to link my bank account?</summary>
@@ -1079,34 +984,27 @@
           <p>Yes, once a year at $19.99. Turn off renewal any time using the manage-subscription link in your confirmation email. A couple of clicks, no phone call, no maze.</p>
         </details>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== CLOSE + P.S. ===== -->
-  <section>
-    <div class="wrap fade">
       <div class="cta-block">
-        <a class="btn" data-cta="close" href="https://pay.rev.cat/bcytrhiyhmswyjxl/?package_id=%24rc_annual&skip_purchase_success=true" target="_blank" rel="noopener">See where my money&rsquo;s going &rarr;</a>
-        <div class="btn-sub">30 days free, then $19.99/year. Founder price ends 31 January.</div>
-      </div>
-
-      <div class="ps">
-        <p><strong>P.S.</strong> If you skimmed to the bottom, here&rsquo;s the whole deal: <strong>30 days free, then $19.99 for a full year</strong> if you join by 31 January. Full access, no ads, no bank linking. Log your spending in seconds, see exactly where it goes, and let KeepyCash build your budget for you. Debt tracker included.</p>
-        <p style="margin-bottom:0"><a data-cta="ps" href="https://pay.rev.cat/bcytrhiyhmswyjxl/?package_id=%24rc_annual&skip_purchase_success=true" target="_blank" rel="noopener"><strong>Get KeepyCash now &rarr;</strong></a></p>
+            <a class="btn" data-cta="close" href="https://pay.rev.cat/bcytrhiyhmswyjxl/?package_id=%24rc_annual&skip_purchase_success=true" target="_blank" rel="noopener">Start my free month &rarr;</a>
+            <div class="btn-sub">$0 today, then $19.99/year. Founder price ends 31 Jan.</div>
+          </div>
+      <p class="center" style="margin:32px 0 0; font-size:15px;">Want a look at the app first?</p>
+      <div class="store-badges">
+        <a class="apple" data-store="apple" href="https://apps.apple.com/us/app/keepycash-budget-planner/id6760102114" target="_blank" rel="noopener"><img src="/assets/badges/app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy" /></a>
+        <a class="google" data-store="google" href="https://play.google.com/store/apps/details?id=com.jpredman27.keepycash" target="_blank" rel="noopener"><img src="/assets/badges/google-play.png" alt="Get it on Google Play" width="168" height="65" loading="lazy" /></a>
       </div>
     </div>
   </section>
-
 
   <div class="sticky-cta" id="sticky">
-    <a class="btn" data-cta="sticky" href="https://pay.rev.cat/bcytrhiyhmswyjxl/?package_id=%24rc_annual&skip_purchase_success=true" target="_blank" rel="noopener">Get KeepyCash &middot; $19.99/yr</a>
-    <span>30 days free. Founder price ends 31 Jan.</span>
+    <a class="btn" data-cta="sticky" href="https://pay.rev.cat/bcytrhiyhmswyjxl/?package_id=%24rc_annual&skip_purchase_success=true" target="_blank" rel="noopener">Start my free month</a>
+    <span>$0 today, then $19.99/year. Founder price ends 31 Jan.</span>
   </div>
 
   <footer>
     &copy; 2026 KeepyCash. All rights reserved. &nbsp;&middot;&nbsp;
     <a href="privacy.html">Privacy</a> &nbsp;&middot;&nbsp;
-    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms</a> &nbsp;&middot;&nbsp;
+    <a href="terms.html">Terms</a> &nbsp;&middot;&nbsp;
     <a href="/top5">Top 5 ways to save</a> &nbsp;&middot;&nbsp;
     <a href="support.html">Contact</a>
     <div class="fine">Spending examples are illustrative. Your savings depend on your own income, spending and habits.</div>
@@ -1120,9 +1018,7 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.fade').forEach(function (el) { obs.observe(el); });
 
-    /* Mobile sticky CTA: show once the hero has scrolled away. (This used to watch
-       '.hero .trust', which the hero doesn't have, so it threw and the sticky bar
-       and the cta_click tracking below never ran.) */
+    /* Mobile sticky CTA: show once the hero has scrolled away. */
     var sticky = document.getElementById('sticky');
     var heroEl = document.querySelector('.hero');
     if (sticky && heroEl) {
@@ -1135,6 +1031,12 @@
     document.querySelectorAll('[data-cta]').forEach(function (a) {
       a.addEventListener('click', function () {
         gtag('event', 'cta_click', { location: a.getAttribute('data-cta'), page: 'index' });
+      });
+    });
+
+    document.querySelectorAll('[data-store]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        gtag('event', 'store_click', { store: a.getAttribute('data-store'), page: 'index' });
       });
     });
   </script>
