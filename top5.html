@@ -706,7 +706,7 @@
     /* Commission Factory programs we're approved for. Pending partners link straight to
        their own site until approved (unapproved cfjump links 404). Add the advertiser
        ID here once Commission Factory approves it. */
-    var CF_APPROVED = [45861, 94220, 62126, 87522, 89613, 94292, 75880, 93824, 30946, 32003, 94825];
+    var CF_APPROVED = [45861, 94220, 62126, 87522, 89613, 94292, 75880, 93824, 30946, 32003, 94825, 91288, 93555];
     document.querySelectorAll('a[data-cf]').forEach(function (a) {
       var id = parseInt(a.getAttribute('data-cf'), 10);
       if (CF_APPROVED.indexOf(id) !== -1) a.href = 'https://t.cfjump.com/94340/t/' + id + '?UniqueId=top5';
